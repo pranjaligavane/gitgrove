@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Profile Visualizer 🌿</title>
+  <meta name="description" content="Enter any GitHub username to visualize their profile — languages, top repos, activity, and stats beautifully displayed." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background texture -->
+  <div class="bg-texture"></div>
+  <div class="bg-blob b1"></div>
+  <div class="bg-blob b2"></div>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-leaf">🌿</span>
+        <span class="logo-text">GitGrove</span>
+      </div>
+      <p class="logo-sub">Visualize any GitHub profile, beautifully.</p>
+    </div>
+  </header>
+
+  <!-- ── SEARCH ── -->
+  <section id="search-section">
+    <div class="search-card">
+      <label class="search-label" for="username-input">Enter a GitHub Username</label>
+      <div class="search-row">
+        <div class="input-wrap">
+          <span class="input-icon">@</span>
+          <input
+            type="text"
+            id="username-input"
+            placeholder="e.g. torvalds, gvanrossum, adityakr"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          />
+        </div>
+        <button class="btn-search" id="search-btn">
+          <span id="btn-text">Visualize</span>
+          <span id="btn-loader" class="loader hidden"></span>
+        </button>
+      </div>
+
+
+
+      <!-- Error message -->
+      <div id="error-msg" class="error-msg hidden">
+        <span>🍂</span>
+        <span id="error-text">User not found. Please check the username and try again.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RESULTS ── -->
+  <main id="results" class="hidden">
+
+    <!-- PROFILE CARD -->
+    <section id="profile-section">
+      <div class="profile-card">
+        <div class="profile-left">
+          <img id="avatar" src="" alt="avatar" class="avatar" />
+          <div class="profile-badges">
+            <span id="badge-type" class="badge badge-type"></span>
+            <span id="badge-hireable" class="badge badge-hire hidden">✦ Available</span>
+          </div>
+        </div>
+        <div class="profile-right">
+          <h1 id="profile-name" class="profile-name"></h1>
+          <p id="profile-login" class="profile-login"></p>
+          <p id="profile-bio" class="profile-bio"></p>
+          <div class="profile-meta">
+            <span id="meta-location" class="meta-item hidden"><span class="meta-icon">📍</span><span id="loc-text"></span></span>
+            <span id="meta-company"  class="meta-item hidden"><span class="meta-icon">🏢</span><span id="company-text"></span></span>
+            <span id="meta-blog"     class="meta-item hidden"><span class="meta-icon">🔗</span><a id="blog-link" href="" target="_blank"></a></span>
+            <span id="meta-joined"   class="meta-item"><span class="meta-icon">🌱</span><span id="joined-text"></span></span>
+          </div>
+          <div class="profile-stats">
+            <div class="pstat">
+              <span class="pstat-val" id="stat-repos">—</span>
+              <span class="pstat-label">Repositories</span>
+            </div>
+            <div class="pstat-divider"></div>
+            <div class="pstat">
+              <span class="pstat-val" id="stat-followers">—</span>
+              <span class="pstat-label">Followers</span>
+            </div>
+            <div class="pstat-divider"></div>
+            <div class="pstat">
+              <span class="pstat-val" id="stat-following">—</span>
+              <span class="pstat-label">Following</span>
+            </div>
+            <div class="pstat-divider"></div>
+            <div class="pstat">
+              <span class="pstat-val" id="stat-gists">—</span>
+              <span class="pstat-label">Gists</span>
+            </div>
+          </div>
+          <a id="gh-link" href="" target="_blank" class="btn-gh">View on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMARY STAT CARDS -->
+    <section id="summary-section">
+      <div class="summary-grid">
+        <div class="scard" id="scard-stars">
+          <div class="scard-icon">⭐</div>
+          <div class="scard-val" id="val-stars">—</div>
+          <div class="scard-label">Total Stars Earned</div>
+        </div>
+        <div class="scard" id="scard-forks">
+          <div class="scard-icon">🍴</div>
+          <div class="scard-val" id="val-forks">—</div>
+          <div class="scard-label">Total Forks</div>
+        </div>
+        <div class="scard" id="scard-langs">
+          <div class="scard-icon">💻</div>
+          <div class="scard-val" id="val-langs">—</div>
+          <div class="scard-label">Languages Used</div>
+        </div>
+        <div class="scard" id="scard-size">
+          <div class="scard-icon">📦</div>
+          <div class="scard-val" id="val-size">—</div>
+          <div class="scard-label">Total Code Size</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARTS ROW -->
+    <section id="charts-section">
+      <div class="charts-grid">
+
+        <!-- Language Chart -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h2 class="chart-title">Language Breakdown</h2>
+            <p class="chart-sub">Repos by primary language</p>
+          </div>
+          <div class="chart-wrap chart-donut-wrap">
+            <canvas id="lang-chart"></canvas>
+          </div>
+          <div id="lang-legend" class="lang-legend"></div>
+        </div>
+
+        <!-- Top Repos Chart -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h2 class="chart-title">Top Repositories</h2>
+            <p class="chart-sub">Ranked by ⭐ stars</p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="repos-chart"></canvas>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- REPO SIZE vs STARS -->
+    <section id="scatter-section">
+      <div class="chart-card wide-card">
+        <div class="chart-card-header">
+          <h2 class="chart-title">Repository Activity Overview</h2>
+          <p class="chart-sub">Stars vs Forks across all public repositories</p>
+        </div>
+        <div class="chart-wrap tall-wrap">
+          <canvas id="scatter-chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP REPOS TABLE -->
+    <section id="repos-section">
+      <div class="section-header">
+        <h2 class="section-title">🌲 All Repositories</h2>
+        <div class="repo-filters">
+          <button class="filter-btn active" data-sort="stars">★ Stars</button>
+          <button class="filter-btn" data-sort="forks">⑂ Forks</button>
+          <button class="filter-btn" data-sort="updated">🕐 Recent</button>
+          <button class="filter-btn" data-sort="size">📦 Size</button>
+        </div>
+      </div>
+      <div id="repo-grid" class="repo-grid"></div>
+      <button id="load-more-btn" class="btn-load-more hidden">Load more repos</button>
+    </section>
+
+    <!-- RECENT ACTIVITY -->
+    <section id="activity-section">
+      <div class="section-header">
+        <h2 class="section-title">🌱 Recent Activity</h2>
+        <p class="section-sub">Latest public events on GitHub</p>
+      </div>
+      <div id="activity-feed" class="activity-feed"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>🌿 GitGrove &nbsp;·&nbsp; Powered by the GitHub Public API &nbsp;·&nbsp; No login required</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
